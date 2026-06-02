@@ -26,14 +26,14 @@ namespace Projeto_Agenda.Formularios
         {
             //em azul: objeto da classe
             formCadPessoas formCadPessoas = new formCadPessoas();
-            formCadPessoas.MdiParent = this;    
+         
             formCadPessoas.Show();
         }
 
         private void consultasToolStripMenuItem_Click(object sender, EventArgs e)
         {
             formConsPessoas formConsPessoas = new formConsPessoas();
-            formConsPessoas.MdiParent = this;
+         
             formConsPessoas.Show();
         }
     }

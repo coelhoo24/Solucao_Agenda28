@@ -19,6 +19,8 @@ namespace Projeto_Agenda.Formularios
 
         private void formConsPessoas_Load(object sender, EventArgs e)
         {
+            // TODO: esta linha de código carrega dados na tabela 'db_250652DataSet.Pessoa_M'. Você pode movê-la ou removê-la conforme necessário.
+            this.pessoa_MTableAdapter.Fill(this.db_250652DataSet.Pessoa_M);
             // TODO: esta linha de código carrega dados na tabela 'dataSet_Agenda.Pessoa'. Você pode movê-la ou removê-la conforme necessário.
             this.pessoaTableAdapter.Fill(this.dataSet_Agenda.Pessoa);
 

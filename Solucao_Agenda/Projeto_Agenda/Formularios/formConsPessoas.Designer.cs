@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.dgvPessoas = new System.Windows.Forms.DataGridView();
             this.dataSet_Agenda = new Projeto_Agenda.Dados.DataSet_Agenda();
             this.consultar = new System.Windows.Forms.Label();
             this.buscar = new System.Windows.Forms.Label();
@@ -39,35 +38,25 @@
             this.cmbColuna = new System.Windows.Forms.ComboBox();
             this.cmbBuscar = new System.Windows.Forms.ComboBox();
             this.pessoaBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.dataNascimentoDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.emailDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cidadeDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.enderecoDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.nomeDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.iDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pessoaTableAdapter = new Projeto_Agenda.Dados.DataSet_AgendaTableAdapters.PessoaTableAdapter();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvPessoas)).BeginInit();
+            this.db_250652DataSet = new Projeto_Agenda.db_250652DataSet();
+            this.pessoa_MBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.pessoa_MTableAdapter = new Projeto_Agenda.db_250652DataSetTableAdapters.Pessoa_MTableAdapter();
+            this.tableAdapterManager = new Projeto_Agenda.db_250652DataSetTableAdapters.TableAdapterManager();
+            this.pessoa_MDataGridView = new System.Windows.Forms.DataGridView();
+            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.pessoaMBindingSource = new System.Windows.Forms.BindingSource(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.dataSet_Agenda)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pessoaBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.db_250652DataSet)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pessoa_MBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pessoa_MDataGridView)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pessoaMBindingSource)).BeginInit();
             this.SuspendLayout();
-            // 
-            // dgvPessoas
-            // 
-            this.dgvPessoas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvPessoas.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.iDDataGridViewTextBoxColumn,
-            this.nomeDataGridViewTextBoxColumn,
-            this.enderecoDataGridViewTextBoxColumn,
-            this.cidadeDataGridViewTextBoxColumn,
-            this.emailDataGridViewTextBoxColumn,
-            this.dataNascimentoDataGridViewTextBoxColumn});
-            this.dgvPessoas.Location = new System.Drawing.Point(112, 207);
-            this.dgvPessoas.Name = "dgvPessoas";
-            this.dgvPessoas.RowHeadersWidth = 62;
-            this.dgvPessoas.RowTemplate.Height = 28;
-            this.dgvPessoas.Size = new System.Drawing.Size(964, 455);
-            this.dgvPessoas.TabIndex = 0;
-            this.dgvPessoas.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPessoas_CellContentClick);
             // 
             // dataSet_Agenda
             // 
@@ -122,15 +111,9 @@
             // 
             // cmbColuna
             // 
+            this.cmbColuna.DataSource = this.pessoa_MBindingSource;
             this.cmbColuna.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbColuna.FormattingEnabled = true;
-            this.cmbColuna.Items.AddRange(new object[] {
-            "ID",
-            "Endereço",
-            "Nome",
-            "Cidade",
-            "Email",
-            "Data de Nascimento"});
             this.cmbColuna.Location = new System.Drawing.Point(112, 126);
             this.cmbColuna.Name = "cmbColuna";
             this.cmbColuna.Size = new System.Drawing.Size(164, 28);
@@ -147,7 +130,7 @@
             "Que termina com",
             "Que contém",
             "Que esteja entre"});
-            this.cmbBuscar.Location = new System.Drawing.Point(431, 124);
+            this.cmbBuscar.Location = new System.Drawing.Point(431, 126);
             this.cmbBuscar.Name = "cmbBuscar";
             this.cmbBuscar.Size = new System.Drawing.Size(164, 28);
             this.cmbBuscar.TabIndex = 9;
@@ -157,64 +140,100 @@
             this.pessoaBindingSource.DataMember = "Pessoa";
             this.pessoaBindingSource.DataSource = this.dataSet_Agenda;
             // 
-            // dataNascimentoDataGridViewTextBoxColumn
-            // 
-            this.dataNascimentoDataGridViewTextBoxColumn.DataPropertyName = "Data_Nascimento";
-            this.dataNascimentoDataGridViewTextBoxColumn.HeaderText = "Data_Nascimento";
-            this.dataNascimentoDataGridViewTextBoxColumn.MinimumWidth = 8;
-            this.dataNascimentoDataGridViewTextBoxColumn.Name = "dataNascimentoDataGridViewTextBoxColumn";
-            this.dataNascimentoDataGridViewTextBoxColumn.Width = 150;
-            // 
-            // emailDataGridViewTextBoxColumn
-            // 
-            this.emailDataGridViewTextBoxColumn.DataPropertyName = "Email";
-            this.emailDataGridViewTextBoxColumn.HeaderText = "Email";
-            this.emailDataGridViewTextBoxColumn.MinimumWidth = 8;
-            this.emailDataGridViewTextBoxColumn.Name = "emailDataGridViewTextBoxColumn";
-            this.emailDataGridViewTextBoxColumn.Width = 150;
-            // 
-            // cidadeDataGridViewTextBoxColumn
-            // 
-            this.cidadeDataGridViewTextBoxColumn.DataPropertyName = "Cidade";
-            this.cidadeDataGridViewTextBoxColumn.HeaderText = "Cidade";
-            this.cidadeDataGridViewTextBoxColumn.MinimumWidth = 8;
-            this.cidadeDataGridViewTextBoxColumn.Name = "cidadeDataGridViewTextBoxColumn";
-            this.cidadeDataGridViewTextBoxColumn.Width = 150;
-            // 
-            // enderecoDataGridViewTextBoxColumn
-            // 
-            this.enderecoDataGridViewTextBoxColumn.DataPropertyName = "Endereco";
-            this.enderecoDataGridViewTextBoxColumn.HeaderText = "Endereco";
-            this.enderecoDataGridViewTextBoxColumn.MinimumWidth = 8;
-            this.enderecoDataGridViewTextBoxColumn.Name = "enderecoDataGridViewTextBoxColumn";
-            this.enderecoDataGridViewTextBoxColumn.Width = 150;
-            // 
-            // nomeDataGridViewTextBoxColumn
-            // 
-            this.nomeDataGridViewTextBoxColumn.DataPropertyName = "Nome";
-            this.nomeDataGridViewTextBoxColumn.HeaderText = "Nome";
-            this.nomeDataGridViewTextBoxColumn.MinimumWidth = 8;
-            this.nomeDataGridViewTextBoxColumn.Name = "nomeDataGridViewTextBoxColumn";
-            this.nomeDataGridViewTextBoxColumn.Width = 150;
-            // 
-            // iDDataGridViewTextBoxColumn
-            // 
-            this.iDDataGridViewTextBoxColumn.DataPropertyName = "ID";
-            this.iDDataGridViewTextBoxColumn.HeaderText = "ID";
-            this.iDDataGridViewTextBoxColumn.MinimumWidth = 8;
-            this.iDDataGridViewTextBoxColumn.Name = "iDDataGridViewTextBoxColumn";
-            this.iDDataGridViewTextBoxColumn.ReadOnly = true;
-            this.iDDataGridViewTextBoxColumn.Width = 150;
-            // 
             // pessoaTableAdapter
             // 
             this.pessoaTableAdapter.ClearBeforeFill = true;
+            // 
+            // db_250652DataSet
+            // 
+            this.db_250652DataSet.DataSetName = "db_250652DataSet";
+            this.db_250652DataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // pessoa_MBindingSource
+            // 
+            this.pessoa_MBindingSource.DataMember = "Pessoa_M";
+            this.pessoa_MBindingSource.DataSource = this.db_250652DataSet;
+            // 
+            // pessoa_MTableAdapter
+            // 
+            this.pessoa_MTableAdapter.ClearBeforeFill = true;
+            // 
+            // tableAdapterManager
+            // 
+            this.tableAdapterManager.BackupDataSetBeforeUpdate = false;
+            this.tableAdapterManager.Pessoa_MTableAdapter = this.pessoa_MTableAdapter;
+            this.tableAdapterManager.UpdateOrder = Projeto_Agenda.db_250652DataSetTableAdapters.TableAdapterManager.UpdateOrderOption.InsertUpdateDelete;
+            // 
+            // pessoa_MDataGridView
+            // 
+            this.pessoa_MDataGridView.AutoGenerateColumns = false;
+            this.pessoa_MDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.pessoa_MDataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dataGridViewTextBoxColumn1,
+            this.dataGridViewTextBoxColumn2,
+            this.dataGridViewTextBoxColumn4,
+            this.dataGridViewTextBoxColumn5,
+            this.dataGridViewTextBoxColumn6});
+            this.pessoa_MDataGridView.DataSource = this.pessoaMBindingSource;
+            this.pessoa_MDataGridView.Location = new System.Drawing.Point(98, 205);
+            this.pessoa_MDataGridView.Name = "pessoa_MDataGridView";
+            this.pessoa_MDataGridView.RowHeadersWidth = 62;
+            this.pessoa_MDataGridView.RowTemplate.Height = 28;
+            this.pessoa_MDataGridView.Size = new System.Drawing.Size(966, 303);
+            this.pessoa_MDataGridView.TabIndex = 9;
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            this.dataGridViewTextBoxColumn1.DataPropertyName = "ID";
+            this.dataGridViewTextBoxColumn1.HeaderText = "ID";
+            this.dataGridViewTextBoxColumn1.MinimumWidth = 8;
+            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            this.dataGridViewTextBoxColumn1.ReadOnly = true;
+            this.dataGridViewTextBoxColumn1.Width = 150;
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            this.dataGridViewTextBoxColumn2.DataPropertyName = "Nome";
+            this.dataGridViewTextBoxColumn2.HeaderText = "Nome";
+            this.dataGridViewTextBoxColumn2.MinimumWidth = 8;
+            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            this.dataGridViewTextBoxColumn2.Width = 150;
+            // 
+            // dataGridViewTextBoxColumn4
+            // 
+            this.dataGridViewTextBoxColumn4.DataPropertyName = "Cidade";
+            this.dataGridViewTextBoxColumn4.HeaderText = "Cidade";
+            this.dataGridViewTextBoxColumn4.MinimumWidth = 8;
+            this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            this.dataGridViewTextBoxColumn4.Width = 150;
+            // 
+            // dataGridViewTextBoxColumn5
+            // 
+            this.dataGridViewTextBoxColumn5.DataPropertyName = "Email";
+            this.dataGridViewTextBoxColumn5.HeaderText = "Email";
+            this.dataGridViewTextBoxColumn5.MinimumWidth = 8;
+            this.dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
+            this.dataGridViewTextBoxColumn5.Width = 150;
+            // 
+            // dataGridViewTextBoxColumn6
+            // 
+            this.dataGridViewTextBoxColumn6.DataPropertyName = "Data_Nascimento";
+            this.dataGridViewTextBoxColumn6.HeaderText = "Data_Nascimento";
+            this.dataGridViewTextBoxColumn6.MinimumWidth = 8;
+            this.dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
+            this.dataGridViewTextBoxColumn6.Width = 150;
+            // 
+            // pessoaMBindingSource
+            // 
+            this.pessoaMBindingSource.DataMember = "Pessoa_M";
+            this.pessoaMBindingSource.DataSource = this.db_250652DataSet;
             // 
             // formConsPessoas
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1197, 714);
+            this.Controls.Add(this.pessoa_MDataGridView);
             this.Controls.Add(this.cmbBuscar);
             this.Controls.Add(this.cmbColuna);
             this.Controls.Add(this.btnFiltrar);
@@ -222,21 +241,21 @@
             this.Controls.Add(this.label3);
             this.Controls.Add(this.buscar);
             this.Controls.Add(this.consultar);
-            this.Controls.Add(this.dgvPessoas);
             this.Name = "formConsPessoas";
             this.Text = "formConsPessoas";
             this.Load += new System.EventHandler(this.formConsPessoas_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvPessoas)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataSet_Agenda)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pessoaBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.db_250652DataSet)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pessoa_MBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pessoa_MDataGridView)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pessoaMBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
-
-        private System.Windows.Forms.DataGridView dgvPessoas;
         private Dados.DataSet_Agenda dataSet_Agenda;
         private System.Windows.Forms.Label consultar;
         private System.Windows.Forms.Label buscar;
@@ -245,13 +264,18 @@
         private System.Windows.Forms.Button btnFiltrar;
         private System.Windows.Forms.ComboBox cmbColuna;
         private System.Windows.Forms.ComboBox cmbBuscar;
-        private System.Windows.Forms.DataGridViewTextBoxColumn iDDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn nomeDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn enderecoDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cidadeDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn emailDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataNascimentoDataGridViewTextBoxColumn;
         private System.Windows.Forms.BindingSource pessoaBindingSource;
         private Dados.DataSet_AgendaTableAdapters.PessoaTableAdapter pessoaTableAdapter;
+        private db_250652DataSet db_250652DataSet;
+        private System.Windows.Forms.BindingSource pessoa_MBindingSource;
+        private db_250652DataSetTableAdapters.Pessoa_MTableAdapter pessoa_MTableAdapter;
+        private db_250652DataSetTableAdapters.TableAdapterManager tableAdapterManager;
+        private System.Windows.Forms.DataGridView pessoa_MDataGridView;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn6;
+        private System.Windows.Forms.BindingSource pessoaMBindingSource;
     }
 }

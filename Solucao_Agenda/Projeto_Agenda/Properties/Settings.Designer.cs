@@ -33,5 +33,16 @@ namespace Projeto_Agenda.Properties {
                 return ((string)(this["db_250176ConnectionString"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=172.16.255.252;Initial Catalog=db_250652;User ID=250652;Password=A123" +
+            "45678a;TrustServerCertificate=True")]
+        public string db_250652ConnectionString {
+            get {
+                return ((string)(this["db_250652ConnectionString"]));
+            }
+        }
     }
 }
